@@ -7,14 +7,14 @@
   <meta name="theme-color" content="#F7FAFC" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#07162B" media="(prefers-color-scheme: dark)">
   <title>Allsphere | Consultoria em nuvem e segurança: Diagnóstico Express</title>
-  <meta name="description" content="Consultoria em nuvem (AWS, Azure) e segurança da informação. Diagnóstico Express de cloud em 3 dias e Diagnóstico de Segurança Express em 5 dias, com relatório em PDF.">
+  <meta name="description" content="Consultoria em nuvem multicloud (Azure, AWS, Google Cloud, Oracle Cloud, IBM Cloud e Huawei Cloud) e segurança da informação. Diagnóstico Express de cloud em 3 dias e Diagnóstico de Segurança Express em 5 dias, com relatório em PDF.">
   <link rel="canonical" href="https://allsphere.com.br/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Allsphere">
   <meta property="og:title" content="Allsphere | Diagnóstico Express de cloud e segurança">
-  <meta property="og:description" content="Diagnóstico Express de cloud em 3 dias úteis (AWS ou Azure) e Diagnóstico de Segurança Express em 5 dias úteis (qualquer empresa). Acesso somente leitura, relatório em PDF.">
+  <meta property="og:description" content="Diagnóstico Express de cloud em 3 dias úteis (Azure, AWS, OCI ou IBM Cloud) e Diagnóstico de Segurança Express em 5 dias úteis (qualquer empresa). Acesso somente leitura, relatório em PDF.">
   <meta property="og:url" content="https://allsphere.com.br/">
   <meta property="og:image" content="https://allsphere.com.br/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
     "url": "https://allsphere.com.br/",
     "logo": "https://allsphere.com.br/img/logo.png",
     "email": ["cloud@allsphere.com.br", "security@allsphere.com.br"],
-    "description": "Consultoria em nuvem (AWS, Azure) e segurança da informação. Diagnóstico Express de cloud em 3 dias e Diagnóstico de Segurança Express em 5 dias.",
+    "description": "Consultoria em nuvem multicloud (Azure, AWS, Google Cloud, Oracle Cloud, IBM Cloud e Huawei Cloud) e segurança da informação. Diagnóstico Express de cloud em 3 dias e Diagnóstico de Segurança Express em 5 dias.",
     "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
     "contactPoint": [{ "@type": "ContactPoint", "contactType": "customer support", "email": "cloud@allsphere.com.br", "availableLanguage": "pt-BR" }, { "@type": "ContactPoint", "contactType": "customer support", "email": "security@allsphere.com.br", "availableLanguage": "pt-BR" }]
   }
@@ -78,11 +78,35 @@
 
   <main id="conteudo">
     <section class="hero" id="topo" aria-labelledby="h-hero">
+      <svg class="hero-net" data-pause viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <pattern id="net-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" class="grid-l"/></pattern>
+        </defs>
+        <rect width="800" height="520" fill="url(#net-grid)"/>
+        <g class="net-lines" fill="none">
+          <path class="l" d="M470 90L560 60L690 80L750 170"/>
+          <path class="l" d="M560 60L610 130L690 80"/>
+          <path class="l" d="M610 130L520 180L420 230"/>
+          <path class="l" d="M750 170L700 260L560 300L480 320"/>
+          <path class="l" d="M520 180L560 300"/>
+          <path class="l" d="M560 300L640 350L740 380L700 260"/>
+          <path class="l flow" d="M470 90L560 60"/>
+          <path class="l flow" d="M610 130L520 180"/>
+          <path class="l flow" d="M700 260L560 300"/>
+          <path class="l flow" d="M640 350L740 380"/>
+        </g>
+        <g class="net-nodes">
+          <circle cx="470" cy="90" r="3"/><circle cx="560" cy="60" r="3.5"/><circle cx="690" cy="80" r="3"/><circle cx="750" cy="170" r="3"/>
+          <circle cx="610" cy="130" r="3.5"/><circle cx="520" cy="180" r="3"/><circle cx="420" cy="230" r="2.5"/><circle cx="700" cy="260" r="3.5"/>
+          <circle cx="560" cy="300" r="3"/><circle cx="480" cy="320" r="2.5"/><circle cx="640" cy="350" r="3"/><circle cx="740" cy="380" r="3"/>
+          <circle class="np" style="--d:0s" cx="610" cy="130" r="3.5"/><circle class="np" style="--d:-1.3s" cx="700" cy="260" r="3.5"/><circle class="np" style="--d:-2.6s" cx="520" cy="180" r="3"/>
+        </g>
+      </svg>
       <div class="wrap hero-grid">
         <div class="hero-text">
           <p class="eyebrow">Consultoria em nuvem e multicloud</p>
           <h1 id="h-hero">Veja onde sua nuvem gasta demais e <em>onde ela está exposta.</em></h1>
-          <p class="lead">A Allsphere oferece dois diagnósticos de escopo fechado: o <strong>Diagnóstico Express de Cloud</strong> (custo e segurança em 3 dias úteis, AWS ou Azure) e o <strong>Diagnóstico de Segurança Express</strong> (vulnerabilidades, SIEM, firewall e playbooks em 5 dias úteis, qualquer empresa). Acesso somente leitura, relatório em PDF e plano de ação priorizado.</p>
+          <p class="lead">A Allsphere oferece dois diagnósticos de escopo fechado: o <strong>Diagnóstico Express de Cloud</strong> (custo e segurança em 3 dias úteis, em Azure, AWS, OCI ou IBM Cloud) e o <strong>Diagnóstico de Segurança Express</strong> (vulnerabilidades, SIEM, firewall e playbooks em 5 dias úteis, qualquer empresa). Acesso somente leitura, relatório em PDF e plano de ação priorizado.</p>
           <a class="btn" href="#contato">Quero meu Diagnóstico Express <span class="arrow" aria-hidden="true">→</span></a>
           <a class="more" href="#como-funciona">Como funciona</a>
           <ul class="chips" aria-label="Destaques">
@@ -92,7 +116,9 @@
             <li class="chip">Relatório em PDF</li>
           </ul>
         </div>
-        <svg class="globe" viewBox="88 10 84 84" aria-hidden="true" focusable="false">
+        <svg class="globe" data-pause viewBox="88 10 84 84" aria-hidden="true" focusable="false">
+          <circle class="g-halo" cx="130" cy="52" r="36" fill="none" stroke-width=".8" stroke-dasharray="1.5 4"/>
+          <circle class="g-pulse" cx="130" cy="52" r="29" fill="none" stroke-width="1"/>
           <circle class="g-ring" cx="130" cy="52" r="29" fill="none" stroke-width="7"/>
           <ellipse cx="130" cy="52" rx="21" ry="8" fill="none" stroke="#13A89E" stroke-width="2.6"/>
           <ellipse cx="130" cy="52" rx="8" ry="21" fill="none" stroke="#13A89E" stroke-width="2.6"/>
@@ -101,13 +127,135 @@
       </div>
     </section>
 
+    <!-- NOTA P14 (resolvido): Huawei Cloud confirmado pelo dono (texto dele no GitHub); já consta nos chips de #servicos e em #plataformas -->
+    <div class="marquee" role="region" aria-label="Nuvens de atuação">
+      <p class="marquee-cap">Foco em Azure, AWS e Google Cloud. Atuação também em Oracle Cloud, IBM Cloud e Huawei Cloud.</p>
+      <div class="marquee-track" data-pause>
+        <ul class="marquee-list">
+          <li class="main">Azure</li><li class="main">AWS</li><li class="main">Google Cloud</li><li>Oracle Cloud</li><li>IBM Cloud</li><li>Huawei Cloud</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li class="main">Azure</li><li class="main">AWS</li><li class="main">Google Cloud</li><li>Oracle Cloud</li><li>IBM Cloud</li><li>Huawei Cloud</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="diagnosticos" aria-labelledby="h-diagnosticos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="h-diagnosticos">Dois diagnósticos, dois prazos fechados</h2>
+          <p>Cloud para custo e segurança da conta. Segurança para qualquer empresa.</p>
+        </div>
+        <div class="banners">
+          <article class="banner banner-cloud reveal" aria-labelledby="h-b-cloud">
+            <div class="banner-text">
+              <p class="eyebrow-b">Cloud · Azure, AWS, OCI ou IBM Cloud</p>
+              <p class="big"><span class="num" data-count="3">3</span> <span class="big-unit">dias úteis</span></p>
+              <h3 id="h-b-cloud">Diagnóstico Express de Cloud</h3>
+              <p>Mapeamos o que existe, o gasto por serviço e o que está parado: volumes sem uso, IPs soltos e logs sem retenção. Somente leitura, PDF com 10 a 15 achados e plano de ação.</p>
+              <div class="banner-cta">
+                <a class="btn" href="mailto:cloud@allsphere.com.br?subject=Diagn%C3%B3stico%20Express&body=Empresa%3A%0ANuvem%20em%20uso%20(Azure%2C%20AWS%2C%20OCI%20ou%20IBM%20Cloud)%3A%0AMelhor%20hor%C3%A1rio%20para%20conversar%3A%0A">Pedir meu Diagnóstico de Cloud <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="more" href="#como-funciona">Ver como funciona</a>
+              </div>
+              <p class="banner-mail">Contato: <a href="mailto:cloud@allsphere.com.br">cloud@allsphere.com.br</a> · <a href="#contato">todos os contatos</a></p>
+            </div>
+            <svg class="banner-art" data-pause viewBox="0 0 520 320" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#5FE0D6" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 6">
+                <path class="flow" d="M170 160L50 90"/><path class="flow" d="M170 160L290 90"/><path class="flow" d="M170 160L50 230"/><path class="flow" d="M170 160L290 230"/><path d="M170 160L170 36"/>
+              </g>
+              <g class="hub" fill="#07162B" stroke="#EBF1F7" stroke-width="3">
+                <circle cx="170" cy="160" r="26"/>
+                <ellipse cx="170" cy="160" rx="18" ry="7" fill="none" stroke="#13A89E" stroke-width="2"/>
+                <ellipse cx="170" cy="160" rx="7" ry="18" fill="none" stroke="#13A89E" stroke-width="2"/>
+              </g>
+              <g fill="#0B2545" stroke="#EBF1F7" stroke-opacity=".7" stroke-width="1.5">
+                <g transform="translate(28 74)"><rect width="44" height="32" rx="7"/><path d="M12 11h20M12 21h20" stroke="#5FE0D6" stroke-width="2.5" stroke-linecap="round"/></g>
+                <g transform="translate(268 74)"><rect width="44" height="32" rx="7"/><g fill="none" stroke="#5FE0D6" stroke-width="2"><ellipse cx="22" cy="10" rx="9" ry="3.5"/><path d="M13 10v11c0 2 4 3.5 9 3.5s9-1.5 9-3.5V10"/></g></g>
+                <g transform="translate(28 214)"><rect width="44" height="32" rx="7"/><path d="M13 12h18l-2 12H15z" fill="none" stroke="#5FE0D6" stroke-width="2" stroke-linejoin="round"/></g>
+                <g transform="translate(268 214)"><rect width="44" height="32" rx="7"/><rect x="11" y="9" width="22" height="14" rx="2" fill="none" stroke="#5FE0D6" stroke-width="2"/><path d="M17 27h10" stroke="#5FE0D6" stroke-width="2" stroke-linecap="round"/></g>
+                <g transform="translate(148 20)"><rect width="44" height="32" rx="7"/><path d="M17 10l-6 6 6 6M27 10l6 6-6 6" fill="none" stroke="#5FE0D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+              </g>
+              <g class="idle idle-1" transform="translate(268 74)">
+                <rect x="-5" y="-5" width="54" height="42" rx="10" fill="none" stroke="#FFC857" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="46" cy="-2" r="8" fill="#FFC857"/><path d="M43 -6v8M49 -6v8" stroke="#07162B" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <g class="idle idle-2" transform="translate(268 214)">
+                <rect x="-5" y="-5" width="54" height="42" rx="10" fill="none" stroke="#FFC857" stroke-width="2" stroke-dasharray="4 3"/>
+                <circle cx="46" cy="-2" r="8" fill="#FFC857"/><path d="M43 -6v8M49 -6v8" stroke="#07162B" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <g class="lens" transform="translate(170 160)">
+                <circle r="38" fill="#13A89E" fill-opacity=".1" stroke="#5FE0D6" stroke-width="2"/>
+              </g>
+              <g>
+                <rect x="350" y="40" width="150" height="120" rx="12" fill="#EBF1F7" fill-opacity=".07" stroke="#EBF1F7" stroke-opacity=".2"/>
+                <path d="M364 70h122M364 100h122M364 130h122" stroke="#EBF1F7" stroke-opacity=".18" stroke-width="1"/>
+                <path class="draw" data-draw pathLength="1" d="M364 66L394 74L422 90L452 104L486 126" fill="none" stroke="#5FE0D6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle class="chart-dot" cx="486" cy="126" r="5" fill="#5FE0D6"/>
+              </g>
+              <g fill="none" stroke-width="14" transform="rotate(-90 425 245)">
+                <circle cx="425" cy="245" r="38" stroke="#EBF1F7" stroke-opacity=".12" pathLength="100"/>
+                <circle cx="425" cy="245" r="38" stroke="#13A89E" pathLength="100" stroke-dasharray="42 58"/>
+                <circle cx="425" cy="245" r="38" stroke="#5FE0D6" pathLength="100" stroke-dasharray="26 74" stroke-dashoffset="-45"/>
+                <circle cx="425" cy="245" r="38" stroke="#FFC857" pathLength="100" stroke-dasharray="12 88" stroke-dashoffset="-75"/>
+              </g>
+            </svg>
+          </article>
+
+          <!-- TODO P2-SEC: revisar texto do Diagnóstico de Segurança Express antes de publicar -->
+          <article class="banner banner-sec reveal" aria-labelledby="h-b-sec">
+            <div class="banner-text">
+              <p class="eyebrow-b">Cybersecurity · qualquer empresa</p>
+              <p class="big"><span class="num" data-count="5">5</span> <span class="big-unit">dias úteis</span></p>
+              <h3 id="h-b-sec">Diagnóstico de Segurança Express</h3>
+              <p>Vulnerabilidades, triagem de alertas SIEM, revisão de firewall e rede, e playbooks de resposta a incidentes. Com ou sem cloud. Somente leitura, PDF e plano de ação priorizado.</p>
+              <div class="banner-cta">
+                <a class="btn" href="mailto:security@allsphere.com.br?subject=Diagn%C3%B3stico%20de%20Seguran%C3%A7a%20Express&body=Empresa%3A%0ADetalhe%20o%20ambiente%3A%0AMelhor%20hor%C3%A1rio%20para%20conversar%3A%0A">Pedir meu Diagnóstico de Segurança <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="more" href="#diagnostico-seguranca">Ver no resumo de serviços</a>
+              </div>
+              <p class="banner-mail">Contato: <a href="mailto:security@allsphere.com.br">security@allsphere.com.br</a> · <a href="#contato">todos os contatos</a></p>
+            </div>
+            <svg class="banner-art" data-pause viewBox="0 0 520 320" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="shield-clip"><path transform="translate(86 76) scale(7)" d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/></clipPath>
+                <linearGradient id="scan-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FE0D6" stop-opacity="0"/><stop offset="1" stop-color="#5FE0D6" stop-opacity=".55"/></linearGradient>
+              </defs>
+              <g fill="none" stroke="#5FE0D6" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="5 6">
+                <path class="flow" d="M170 160L60 50"/><path class="flow" d="M170 160L300 50"/><path class="flow" d="M170 160L60 270"/><path class="flow" d="M170 160L300 270"/>
+              </g>
+              <g fill="#0B2545" stroke="#EBF1F7" stroke-opacity=".7" stroke-width="1.5">
+                <circle cx="60" cy="50" r="12"/><circle cx="300" cy="50" r="12"/><circle cx="60" cy="270" r="12"/><circle cx="300" cy="270" r="12"/>
+              </g>
+              <circle class="node-hot" cx="300" cy="270" r="7" fill="#FFC857"/>
+              <circle cx="60" cy="50" r="5" fill="#5FE0D6"/><circle cx="300" cy="50" r="5" fill="#5FE0D6"/><circle cx="60" cy="270" r="5" fill="#5FE0D6"/>
+              <circle class="shield-ring" cx="170" cy="160" r="84" fill="none" stroke="#5FE0D6" stroke-width="1.5"/>
+              <path transform="translate(86 76) scale(7)" d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z" fill="#07162B" fill-opacity=".85" stroke="#5FE0D6" stroke-width=".4" stroke-linejoin="round"/>
+              <g clip-path="url(#shield-clip)"><rect class="scan" x="100" y="97" width="140" height="34" fill="url(#scan-grad)" transform="translate(0 50)"/></g>
+              <path transform="translate(86 76) scale(7)" d="M9 12l2 2 4-4" fill="none" stroke="#5FE0D6" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"/>
+              <g>
+                <rect x="350" y="40" width="150" height="150" rx="12" fill="#EBF1F7" fill-opacity=".07" stroke="#EBF1F7" stroke-opacity=".2"/>
+                <g class="al" style="--i:0"><rect x="360" y="52" width="130" height="30" rx="7" fill="#EBF1F7" fill-opacity=".1"/><circle class="dot-a" cx="376" cy="67" r="6" fill="#FFC857"/><g class="dot-ok"><circle cx="376" cy="67" r="7" fill="#13A89E"/><path d="M372.5 67l2.5 2.5 4.5-5" fill="none" stroke="#07162B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M392 62h70M392 72h46" stroke="#EBF1F7" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></g>
+                <g class="al" style="--i:1"><rect x="360" y="92" width="130" height="30" rx="7" fill="#EBF1F7" fill-opacity=".1"/><circle class="dot-a" cx="376" cy="107" r="6" fill="#FFC857"/><g class="dot-ok"><circle cx="376" cy="107" r="7" fill="#13A89E"/><path d="M372.5 107l2.5 2.5 4.5-5" fill="none" stroke="#07162B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M392 102h58M392 112h38" stroke="#EBF1F7" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></g>
+                <g class="al" style="--i:2"><rect x="360" y="132" width="130" height="30" rx="7" fill="#EBF1F7" fill-opacity=".1"/><circle class="dot-a" cx="376" cy="147" r="6" fill="#FFC857"/><g class="dot-ok"><circle cx="376" cy="147" r="7" fill="#13A89E"/><path d="M372.5 147l2.5 2.5 4.5-5" fill="none" stroke="#07162B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M392 142h66M392 152h40" stroke="#EBF1F7" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></g>
+              </g>
+              <g class="lock">
+                <circle class="lock-glow" cx="430" cy="250" r="34" fill="#5FE0D6" fill-opacity=".18"/>
+                <path class="shackle" d="M418 242v-10a12 12 0 0 1 24 0v10" fill="none" stroke="#EBF1F7" stroke-width="5" stroke-linecap="round"/>
+                <rect x="410" y="242" width="40" height="32" rx="7" fill="#13A89E"/>
+                <circle cx="430" cy="255" r="4" fill="#07162B"/><path d="M430 257v8" stroke="#07162B" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="servicos" aria-labelledby="h-servicos">
       <div class="wrap">
         <div class="section-head reveal">
           <h2 id="h-servicos">O que a Allsphere faz</h2>
-          <p>Foco em ambientes AWS e Azure, com atuação também em Google Cloud, Oracle Cloud e IBM Cloud.</p>
+          <p>Foco em ambientes Azure, AWS e Google Cloud, com atuação também em Oracle Cloud Infrastructure (OCI), IBM Cloud e Huawei Cloud.</p>
           <ul class="clouds" aria-label="Nuvens de atuação">
-            <li class="chip">AWS</li><li class="chip">Azure</li><li class="chip">Google Cloud</li><li class="chip">Oracle Cloud</li><li class="chip">IBM Cloud</li>
+            <li class="chip">Azure</li><li class="chip">AWS</li><li class="chip">Google Cloud</li><li class="chip">Oracle Cloud</li><li class="chip">IBM Cloud</li><li class="chip">Huawei Cloud</li>
           </ul>
         </div>
         <div class="bento">
@@ -150,7 +298,7 @@
             <p>Monitoramento e resposta a incidentes.</p>
           </article>
           <!-- TODO P2-SEC: revisar texto do Diagnóstico de Segurança Express antes de publicar -->
-          <article class="card card-g reveal">
+          <article class="card card-g reveal" id="diagnostico-seguranca">
             <span class="badge">5 dias úteis</span>
             <div class="card-inner">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9.5 12l1.5 1.5 3.5-3.5"/><circle cx="18" cy="18" r="4"/><path d="M20 16l-2 2-1-1"/></svg>
@@ -172,11 +320,40 @@
           <p>Um escopo fechado, com prazo e formato de entrega definidos.</p>
         </div>
         <ol class="steps">
-          <li class="step reveal"><h3>Acesso somente leitura</h3><p>Você cria uma role de acesso entre contas (AWS) ou convida a Allsphere como convidado no tenant (Azure), com permissões de leitura. Antes disso, assinamos um termo simples de escopo e confidencialidade.</p></li>
+          <li class="step reveal"><h3>Acesso somente leitura</h3><p>Você cria uma role de acesso entre contas (AWS) ou convida a Allsphere como convidado no tenant (Azure), com permissões de leitura. Antes disso, assinamos um termo simples de escopo e confidencialidade. No OCI e no IBM Cloud o acesso é equivalente: no OCI, um grupo com política de leitura de metadados no tenancy; no IBM Cloud, um usuário convidado no IAM com o papel Viewer nos serviços do escopo.</p></li>
           <li class="step reveal"><h3>Dia 1: inventário e custo</h3><p>Mapeamos o que existe e o gasto por serviço, e listamos desperdícios como volumes sem uso, IPs soltos e logs sem retenção.</p></li>
           <li class="step reveal"><h3>Dia 2: segurança</h3><p>Verificamos contas de administrador, MFA, armazenamento público, criptografia, redes abertas e auditoria, com ferramenta automática e conferência manual.</p></li>
           <li class="step reveal"><h3>Dia 3: relatório e entrega</h3><p>Priorizamos os achados, estimamos a economia quando é calculável e entregamos o PDF em uma reunião curta.</p></li>
         </ol>
+        <div class="report-row">
+          <figure class="report reveal" aria-labelledby="report-cap">
+            <figcaption id="report-cap"><span class="tag">Exemplo ilustrativo</span> Dados fictícios. Não representam nenhum cliente ou ambiente real.</figcaption>
+            <div class="term" role="group" aria-label="Exemplo ilustrativo de dois achados do relatório">
+              <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>relatorio-diagnostico (exemplo)</span></div>
+              <div class="term-body">
+                <div class="ln cmd" style="--i:0"><span><span class="prompt">$</span> allsphere diagnostico --somente-leitura --exemplo<span class="cur" aria-hidden="true"></span></span></div>
+                <div class="ln gap" style="--i:1"><span class="sev sev-alta">[ALTA]</span> <span class="ttl">Segurança · armazenamento público</span></div>
+                <div class="ln" style="--i:2"><span class="k">recurso</span><span>bucket "exemplo-publico" (nome fictício)</span></div>
+                <div class="ln" style="--i:3"><span class="k">evidência</span><span>leitura pública habilitada na política do bucket</span></div>
+                <div class="ln" style="--i:4"><span class="k">impacto</span><span>qualquer pessoa na internet pode listar os objetos</span></div>
+                <div class="ln" style="--i:5"><span class="k">recomendação</span><span>bloquear o acesso público e revisar a política</span></div>
+                <div class="ln" style="--i:6"><span class="k">prazo</span><span>esta semana</span></div>
+                <div class="ln gap" style="--i:7"><span class="sev sev-media">[MÉDIA]</span> <span class="ttl">Custo · recurso parado</span></div>
+                <div class="ln" style="--i:8"><span class="k">recurso</span><span>volume de disco "volume-exemplo" sem uso</span></div>
+                <div class="ln" style="--i:9"><span class="k">evidência</span><span>sem instância associada</span></div>
+                <div class="ln" style="--i:10"><span class="k">impacto</span><span>custo recorrente sem benefício</span></div>
+                <div class="ln" style="--i:11"><span class="k">recomendação</span><span>confirmar com o responsável e remover ou arquivar</span></div>
+                <div class="ln" style="--i:12"><span class="k">prazo</span><span>30 dias</span></div>
+                <div class="ln" style="--i:13"><span class="k">economia</span><span>estimada no relatório real, quando calculável</span></div>
+              </div>
+            </div>
+          </figure>
+          <aside class="stat reveal" aria-label="Quantidade de achados">
+            <p class="stat-big"><span class="num" data-count="10">10</span> a <span class="num" data-count="15">15</span></p>
+            <p class="stat-label">achados por diagnóstico</p>
+            <p>O PDF real traz cada achado com evidência, impacto e recomendação.</p>
+          </aside>
+        </div>
         <div class="two-col">
           <div class="panel reveal">
             <h3>O que você recebe</h3>
@@ -199,7 +376,7 @@
       <div class="wrap">
         <div class="section-head reveal"><h2 id="h-por-que">Por que a Allsphere</h2></div>
         <div class="why-grid">
-          <div class="why reveal"><h3>Visão multicloud</h3><p>Uma única consultoria para ambientes AWS, Azure e outras nuvens, em vez de olhar um provedor isolado.</p></div>
+          <div class="why reveal"><h3>Visão multicloud</h3><p>Uma única consultoria para ambientes Azure, AWS e outras nuvens, em vez de olhar um provedor isolado.</p></div>
           <div class="why reveal"><h3>Escopo fechado</h3><p>Prazo, entrega e formato definidos antes de começar. Sem surpresa de escopo.</p></div>
           <div class="why reveal"><h3>Acesso mínimo</h3><p>Somente leitura, só metadados e termo de confidencialidade antes de qualquer acesso.</p></div>
           <div class="why reveal"><h3>Tudo documentado</h3><p>Cada achado vem com evidência e recomendação, para sua equipe agir sem depender de nós.</p></div>
@@ -209,12 +386,65 @@
       </div>
     </section>
 
+    <!-- Conteúdo do dono (GitHub), texto preservado -->
+    <section id="certificacoes" aria-labelledby="h-certificacoes">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="h-certificacoes">Certificações Multicloud</h2>
+          <p>Validação formal de conhecimentos por fabricantes líderes do mercado.</p>
+        </div>
+        <div class="why spec reveal">
+          <h3>Especialização Multicloud</h3>
+          <p>Experiência e certificações em Microsoft Azure, AWS, Oracle Cloud Infrastructure (OCI) e IBM Cloud.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why reveal cert-card">
+            <img src="img/certs/azure-az900.png" alt="Microsoft Azure Fundamentals" class="cert-badge" width="122" height="125" loading="lazy" decoding="async">
+            <h3>Microsoft Azure</h3>
+            <p>Azure Fundamentals (AZ-900)</p>
+          </div>
+          <div class="why reveal cert-card">
+            <img src="img/certs/aws-practitioner.png" alt="AWS Cloud Practitioner" class="cert-badge" width="117" height="132" loading="lazy" decoding="async">
+            <h3>AWS</h3>
+            <p>AWS Cloud Practitioner</p>
+          </div>
+          <div class="why reveal cert-card">
+            <img src="img/certs/oci-foundations.png" alt="OCI Foundations Associate" class="cert-badge" width="118" height="130" loading="lazy" decoding="async">
+            <h3>Oracle Cloud</h3>
+            <p>OCI Foundations Associate</p>
+          </div>
+          <div class="why reveal cert-card">
+            <img src="img/certs/ibm-cloud.png" alt="IBM Cloud Fundamentals" class="cert-badge" width="118" height="117" loading="lazy" decoding="async">
+            <h3>IBM Cloud</h3>
+            <p>IBM Cloud Fundamentals</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plataformas" aria-labelledby="h-plataformas">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 id="h-plataformas">Plataformas com Experiência Prática</h2>
+          <p>Atuação em projetos, operações, governança, sustentação e diagnósticos Multicloud.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why reveal"><h3>Microsoft Azure</h3><p>Governança, FinOps, IAM, App Services, Storage e Observabilidade.</p></div>
+          <div class="why reveal"><h3>AWS</h3><p>EC2, EKS, RDS, IAM, Cost Explorer, FinOps e Governança.</p></div>
+          <div class="why reveal"><h3>Oracle Cloud Infrastructure</h3><p>Compute, Networking, Storage e sustentação de ambientes corporativos.</p></div>
+          <div class="why reveal"><h3>IBM Cloud</h3><p>Infraestrutura, serviços de nuvem e governança.</p></div>
+          <div class="why reveal"><h3>Google Cloud Platform</h3><p>Estudos avançados, laboratórios e análises de arquitetura.</p></div>
+          <div class="why reveal"><h3>Huawei Cloud</h3><p>Experiência prática em ambientes Huawei Cloud.</p></div>
+        </div>
+      </div>
+    </section>
+
     <section id="faq" aria-labelledby="h-faq">
       <div class="wrap">
         <div class="section-head reveal"><h2 id="h-faq">Perguntas frequentes</h2></div>
         <div class="faq">
-          <details name="faq"><summary>Quais nuvens o Diagnóstico Express cobre?</summary><p>Hoje, contas AWS e subscriptions Azure. Para Google Cloud, Oracle Cloud e IBM Cloud, fale com a gente.</p></details>
-          <details name="faq"><summary>Que acesso vocês precisam?</summary><p>Somente leitura. Na AWS, uma role entre contas com políticas de auditoria e leitura de custos. No Azure, convite como convidado com as funções Reader, Security Reader e Cost Management Reader.</p></details>
+          <details name="faq"><summary>Quais nuvens o Diagnóstico Express cobre?</summary><p>Hoje atendemos ambientes Azure, AWS, Oracle Cloud Infrastructure (OCI) e IBM Cloud, além de avaliações sob consulta em Google Cloud e Huawei Cloud. O Diagnóstico de Segurança Express (5 dias úteis) vale para qualquer empresa, com ou sem cloud.</p></details>
+          <details name="faq"><summary>Que acesso vocês precisam?</summary><p>Somente leitura. Na AWS, uma role entre contas com políticas de auditoria e leitura de custos. No Azure, convite como convidado com as funções Reader, Security Reader e Cost Management Reader. No OCI, um usuário em um grupo com política de leitura de metadados no tenancy. No IBM Cloud, um usuário convidado no IAM com o papel Viewer nos serviços do escopo. Os detalhes exatos são enviados antes do início.</p></details>
           <details name="faq"><summary>Vocês mexem no meu ambiente ou veem meus dados?</summary><p>Não alteramos recursos. Analisamos só configuração e metadados, sem abrir conteúdo de objetos, bancos de dados ou logs de aplicação. Os dados coletados são confidenciais e apagados após o prazo combinado.</p></details>
           <details name="faq"><summary>Quanto tempo leva e o que recebo?</summary><p>3 dias úteis após o acesso liberado e o Cost Explorer habilitado (na AWS, os dados de custo podem levar até 24 horas para aparecer). Você recebe um PDF com os 10 a 15 achados de maior impacto e um plano de ação priorizado.</p></details>
           <!-- TODO P5: preço não divulgado -->
@@ -228,7 +458,8 @@
         <div class="contact-box reveal">
           <h2 id="h-contato">Vamos olhar o seu ambiente?</h2>
           <p>Para demandas de cloud, escreva para <a href="mailto:cloud@allsphere.com.br">cloud@allsphere.com.br</a>. Para demandas de segurança, escreva para <a href="mailto:security@allsphere.com.br">security@allsphere.com.br</a>. Respondemos para combinar uma conversa de 15 minutos por telefone ou vídeo.</p>
-          <a class="btn" href="mailto:cloud@allsphere.com.br?subject=Diagn%C3%B3stico%20Express&body=Empresa%3A%0ANuvem%20em%20uso%20(AWS%20ou%20Azure)%3A%0AMelhor%20hor%C3%A1rio%20para%20conversar%3A%0A">Pedir meu Diagnóstico Express de Cloud <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="pill">Conversa de <span class="num" data-count="15">15</span> minutos</p>
+          <a class="btn" href="mailto:cloud@allsphere.com.br?subject=Diagn%C3%B3stico%20Express&body=Empresa%3A%0ANuvem%20em%20uso%20(Azure%2C%20AWS%2C%20OCI%20ou%20IBM%20Cloud)%3A%0AMelhor%20hor%C3%A1rio%20para%20conversar%3A%0A">Pedir meu Diagnóstico Express de Cloud <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-sm" href="mailto:security@allsphere.com.br?subject=Diagn%C3%B3stico%20de%20Seguran%C3%A7a%20Express&body=Empresa%3A%0ADetalhe%20o%20ambiente%3A%0AMelhor%20hor%C3%A1rio%20para%20conversar%3A%0A">Pedir meu Diagnóstico de Segurança <span class="arrow" aria-hidden="true">→</span></a>
           <address>
             <a href="mailto:cloud@allsphere.com.br">cloud@allsphere.com.br</a> ·
