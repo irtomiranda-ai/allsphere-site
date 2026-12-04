@@ -44,7 +44,7 @@
     running = [];
   };
 
-  // Contagem animada (só 3, 5, 10, 15). O valor final já está no HTML.
+  // Contagem animada (só 3, 10, 15). O valor final já está no HTML.
   if (hasIO && !reduce()) {
     var counts = document.querySelectorAll('[data-count]');
     var co = new IntersectionObserver(function (entries) {

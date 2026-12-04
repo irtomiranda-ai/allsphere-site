@@ -111,6 +111,8 @@
 
   .bento { display: grid; gap: clamp(.75rem, 2vw, 1.25rem); }
   @media (min-width: 40rem) { .bento { grid-template-columns: repeat(2, 1fr); } .card-a { grid-column: 1 / -1; } }
+  /* CYBERSECURITY-OCULTO: sem o card g, o card f ocupa a última linha inteira. Remover esta regra ao reativar. */
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .card-f { grid-column: 1 / -1; } }
   @media (min-width: 64rem) {
     .bento {
       grid-template-columns: repeat(6, 1fr);
@@ -118,8 +120,8 @@
       grid-template-areas:
         "a a a a b b"
         "a a a a c c"
-        "d d e e f f"
-        "g g g g g g";
+        "d d e e f f";
+        /* CYBERSECURITY-OCULTO: reativar acrescentando a linha "g g g g g g" ao final de grid-template-areas */
     }
     .card-a { grid-area: a; } .card-b { grid-area: b; } .card-c { grid-area: c; }
     .card-d { grid-area: d; } .card-e { grid-area: e; } .card-f { grid-area: f; }
@@ -233,7 +235,7 @@
   .marquee-list li.main { font-weight: 800; color: var(--text); }
   .marquee-list li::after { content: ""; width: .5rem; height: .5rem; border-radius: 50%; border: 2px solid var(--teal); flex: none; }
 
-  /* Banners Cloud e Segurança */
+  /* Banner Cloud. As regras .banner-sec e as animações do banner de segurança ficam inertes (CYBERSECURITY-OCULTO: nenhum elemento as usa até a reativação). */
   .banner {
     position: relative; overflow: hidden; padding: clamp(1.5rem, 4vw, 3rem); border-radius: calc(var(--radius) * 1.5);
     color: var(--ice); border: 1px solid rgba(235, 241, 247, .18);
