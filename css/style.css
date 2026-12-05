@@ -382,6 +382,18 @@
   .site-footer .logo { width: 7.5rem; height: 7.5rem; object-fit: contain; object-position: left; }
   .site-footer ul { display: grid; gap: .25rem; }
   .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-contact { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; max-width: none; }
+  @media (max-width: 30rem) { .footer-contact .sep { display: none; } }
+
+  /* Ícones sociais do rodapé (SVG inline). Alvo de toque 44x44, ícone 24 px.
+     .social-off = rede ainda sem página: não é link, sem foco, sem hover. */
+  .social { display: inline-flex; align-items: center; }
+  .social a, .social-off { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+  .social a { color: var(--text-muted); text-decoration: none; }
+  .social a:hover { color: var(--accent-text); }
+  .social svg { width: 1.5rem; height: 1.5rem; display: block; }
+  .social-off { color: var(--text-muted); opacity: .55; cursor: default; }
+  /* transições dos ícones: no bloco no-preference mais abaixo */
   .copy { margin-top: 2rem; font-size: .85rem; }
 
   /* Botão "Pausar animações" no cabeçalho (criado por JS; WCAG 2.2.2).
@@ -455,6 +467,10 @@
 
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
+
+    /* Rodapé: ícones sociais */
+    .social a { transition: color var(--dur-fast) ease-out, transform var(--dur-fast) ease-out; }
+    .social a:hover { transform: translateY(-1px); }
 
     /* Hero */
     .hero::before { animation: glow-drift 28s ease-in-out infinite alternate; }
