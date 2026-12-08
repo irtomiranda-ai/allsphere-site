@@ -243,7 +243,7 @@
   .site-footer ul { display: grid; gap: .25rem; }
   .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .copy { margin-top: 2rem; font-size: .85rem; }
-  .social-links { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; }
+  .social-links { display: inline-flex; align-items: center; gap: .25rem; margin-left: .5rem; vertical-align: middle; }
   .social-link { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; min-height: unset; border-radius: 6px; color: var(--text-muted); transition: color .15s, background .15s; }
   .social-link:hover { color: var(--navy); background: var(--ice); }
   .social-link--disabled { opacity: .3; cursor: not-allowed; pointer-events: none; }
