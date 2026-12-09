@@ -178,7 +178,7 @@
               <li>Plano de ação em 3 faixas: esta semana, 30 dias e planejar</li>
               <li>Resumo executivo com os 3 maiores riscos</li>
             </ul>
-            <p><a class="btn btn-outline" href="exemplo/relatorio-exemplo-aws.html" target="_blank" rel="noopener">Ver relatório de exemplo <span class="arrow" aria-hidden="true">→</span></a></p>
+            <p><a class="btn btn-outline" href="exemplo/relatorio-exemplo-aws.html" target="_blank" rel="noopener" data-abrir-relatorio>Ver relatório de exemplo <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
           <div class="panel reveal">
             <h3>Limites (transparência)</h3>
@@ -311,5 +311,14 @@
       <p class="copy">2026 Allsphere - ALLIT TECNOLOGIA LTDA · CNPJ 042.743.467/0001-71.</p>
     </div>
   </footer>
-</body>
+<dialog class="modal-relatorio" aria-labelledby="modal-relatorio-titulo">
+    <div class="modal-cab">
+      <h2 id="modal-relatorio-titulo">Relatório de exemplo</h2>
+      <div class="modal-acoes">
+        <a href="exemplo/relatorio-exemplo-aws.html" target="_blank" rel="noopener">Abrir em nova aba</a>
+        <button type="button" class="modal-fechar" aria-label="Fechar" autofocus><span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <iframe title="Relatório de exemplo da Allsphere" data-src="exemplo/relatorio-exemplo-aws.html"></iframe>
+  </dialog></body>
 </html>
