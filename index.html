@@ -96,6 +96,8 @@
           <circle class="g-ring" cx="130" cy="52" r="29" fill="none" stroke-width="7"/>
           <ellipse cx="130" cy="52" rx="21" ry="8" fill="none" stroke="#13A89E" stroke-width="2.6"/>
           <ellipse cx="130" cy="52" rx="8" ry="21" fill="none" stroke="#13A89E" stroke-width="2.6"/>
+          <circle class="g-halo" cx="130" cy="52" r="36" fill="none" stroke-width=".8" stroke-dasharray="1.5 4"/>
+          <circle class="g-pulse" cx="130" cy="52" r="29" fill="none" stroke-width="1"/>
           <g class="g-orbit"><circle cx="150.51" cy="31.49" r="6.5" fill="#13A89E" transform="rotate(0)"/></g>
         </svg>
       </div>
@@ -110,7 +112,7 @@
             <li class="chip">AWS</li><li class="chip">Azure</li><li class="chip">Google Cloud</li><li class="chip">Oracle Cloud</li><li class="chip">IBM Cloud</li><li class="chip">Huawei Cloud</li>
           </ul>
         </div>
-		<div class="why reveal">
+		<div class="why spec reveal">
 			<h3>Especialização Multicloud</h3>
 			<p>Experiência e certificações em AWS, Microsoft Azure, Oracle Cloud Infrastructure (OCI), Google Cloud, IBM Cloud e Huawei Cloud.</p>
 		</div>
@@ -164,7 +166,7 @@
           <p>Um escopo fechado, com prazo e formato de entrega definidos.</p>
         </div>
         <ol class="steps">
-          <li class="step reveal"><h3>Acesso somente leitura</h3><p>Você cria uma role de acesso entre contas (AWS) ou convida a Allsphere como convidado no tenant (Azure), com permissões de leitura. Antes disso, assinamos um termo simples de escopo e confidencialidade.</p></li>
+          <li class="step reveal"><h3>Acesso somente leitura</h3><p>Você cria uma role de acesso entre contas (AWS) ou convida a Allsphere como convidado no tenant (Azure), com permissões de leitura. Antes disso, assinamos um termo simples de escopo e confidencialidade. No OCI e no IBM Cloud o acesso é equivalente: no OCI, um grupo com política de leitura de metadados no tenancy; no IBM Cloud, um usuário convidado no IAM com o papel Viewer nos serviços do escopo.</p></li>
           <li class="step reveal"><h3>Dia 1: inventário e custo</h3><p>Mapeamos o que existe e o gasto por serviço, e listamos desperdícios como volumes sem uso, IPs soltos e logs sem retenção.</p></li>
           <li class="step reveal"><h3>Dia 2: segurança</h3><p>Verificamos contas de administrador, MFA, armazenamento público, criptografia, redes abertas e auditoria, com ferramenta automática e conferência manual.</p></li>
           <li class="step reveal"><h3>Dia 3: relatório e entrega</h3><p>Priorizamos os achados, estimamos a economia quando é calculável e entregamos o PDF em uma reunião curta.</p></li>
@@ -209,31 +211,42 @@
 		  <p>Compromisso com a atualização contínua em múltiplas plataformas de nuvem.</p>
 		</div>
 
-		<div class="why-grid">
+		<div class="why-grid cert-grid">
 
-		  <div class="why reveal">
+		  <div class="why reveal cert-card">
+			<img src="img/certs/azure-az900.png" alt="Selo da certificação Microsoft Azure Fundamentals (AZ-900)" class="cert-badge" width="122" height="125" loading="lazy" decoding="async">
 			<h3>Microsoft Azure</h3>
 			<p>Azure Fundamentals (AZ-900)</p>
 		  </div>
 
-		  <div class="why reveal">
+		  <div class="why reveal cert-card">
+			<img src="img/certs/aws-practitioner.png" alt="Selo da certificação AWS Cloud Practitioner" class="cert-badge" width="117" height="132" loading="lazy" decoding="async">
 			<h3>AWS</h3>
 			<p>AWS Cloud Practitioner</p>
 		  </div>
 
-		  <div class="why reveal">
+		  <div class="why reveal cert-card">
+			<img src="img/certs/oci-foundations.png" alt="Selo da certificação OCI Foundations Associate" class="cert-badge" width="118" height="130" loading="lazy" decoding="async">
 			<h3>Oracle Cloud</h3>
 			<p>OCI Foundations Associate</p>
 		  </div>
 
-		  <div class="why reveal">
+		  <div class="why reveal cert-card">
+			<img src="img/certs/ibm-cloud.png" alt="Selo da certificação IBM Cloud Fundamentals" class="cert-badge" width="118" height="117" loading="lazy" decoding="async">
 			<h3>IBM Cloud</h3>
 			<p>IBM Cloud Fundamentals</p>
 		  </div>
 
-		  <div class="why reveal">
+		  <div class="why reveal cert-card">
+			<img src="img/certs/Huawei_Cloud_HCCDA.png" alt="Selo da certificação Huawei Cloud Certified Developer Associate" class="cert-badge" width="243" height="263" loading="lazy" decoding="async">
 			<h3>Huawei Cloud</h3>
 			<p>Huawei Cloud Certified Developer Associate</p>
+		  </div>
+
+		  <div class="why reveal cert-card">
+			<img src="img/certs/GCP_ACE.png" alt="Selo da certificação Google Cloud Associate Cloud Engineer" class="cert-badge" width="117" height="118" loading="lazy" decoding="async">
+			<h3>Google Cloud</h3>
+			<p>Google Cloud Associate Cloud Engineer</p>
 		  </div>
 
 		</div>
@@ -244,8 +257,8 @@
       <div class="wrap">
         <div class="section-head reveal"><h2 id="h-faq">Perguntas frequentes</h2></div>
         <div class="faq">
-          <details name="faq"><summary>Quais nuvens o Diagnóstico Express cobre?</summary><p>Hoje atendemos ambientes AWS, Azure e Huawei Cloud, além de avaliações sob consulta em Google Cloud, Oracle Cloud Infrastructure (OCI) e IBM Cloud.</p></details>
-          <details name="faq"><summary>Que acesso vocês precisam?</summary><p>Somente leitura. Na AWS, uma role entre contas com políticas de auditoria e leitura de custos. No Azure, convite como convidado com as funções Reader, Security Reader e Cost Management Reader.</p></details>
+          <details name="faq"><summary>Quais nuvens o Diagnóstico Express cobre?</summary><p>Hoje atendemos ambientes AWS, Azure, Huawei Cloud, Oracle Cloud Infrastructure (OCI) e IBM Cloud, além de avaliações sob consulta em Google Cloud.</p></details>
+          <details name="faq"><summary>Que acesso vocês precisam?</summary><p>Somente leitura. Na AWS, uma role entre contas com políticas de auditoria e leitura de custos. No Azure, convite como convidado com as funções Reader, Security Reader e Cost Management Reader. No OCI, um usuário em um grupo com política de leitura de metadados no tenancy. No IBM Cloud, um usuário convidado no IAM com o papel Viewer nos serviços do escopo. Os detalhes exatos são enviados antes do início.</p></details>
           <details name="faq"><summary>Vocês mexem no meu ambiente ou veem meus dados?</summary><p>Não alteramos recursos. Analisamos só configuração e metadados, sem abrir conteúdo de objetos, bancos de dados ou logs de aplicação. Os dados coletados são confidenciais e apagados após o prazo combinado.</p></details>
           <details name="faq"><summary>Quanto tempo leva e o que recebo?</summary><p>3 dias úteis após o acesso liberado e o Cost Explorer habilitado (na AWS, os dados de custo podem levar até 24 horas para aparecer). Você recebe um PDF com os 10 a 15 achados de maior impacto e um plano de ação priorizado.</p></details>
           <!-- TODO P5: preço não divulgado -->
@@ -259,9 +272,9 @@
         <div class="contact-box reveal">
           <h2 id="h-contato">Vamos olhar o seu ambiente?</h2>
           <p>Conte qual nuvem você usa (AWS ou Azure) e o tamanho aproximado do ambiente. Respondemos para combinar uma conversa de 15 minutos por telefone ou vídeo.</p>
-          <a class="btn" href="mailto:contato@allsphere.com.br?subject=Diagn%C3%B3stico%20Express&amp;body=Empresa%3A%0ANuvem%20em%20uso%20(AWS%20ou%20Azure)%3A%0AMelhor%20hor%C3%A1rio%20para%20conversar%3A%0A">Pedir meu Diagnóstico Express <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="mailto:cloud@allsphere.com.br?subject=Diagn%C3%B3stico%20Express&amp;body=Empresa%3A%0ANuvem%20em%20uso%20(AWS%20ou%20Azure)%3A%0AMelhor%20hor%C3%A1rio%20para%20conversar%3A%0A">Pedir meu Diagnóstico Express <span class="arrow" aria-hidden="true">→</span></a>
           <address>
-            <a href="mailto:contato@allsphere.com.br">contato@allsphere.com.br</a> · <a href="tel:+5511996449638">11 99644-9638</a>
+            <a href="mailto:cloud@allsphere.com.br">cloud@allsphere.com.br</a> · <a href="tel:+5511996449638">11 99644-9638</a>
           </address>
           <small>Usamos seu e-mail apenas para responder ao seu contato.</small>
         </div>
