@@ -286,3 +286,33 @@
     .btn { border: 2px solid ButtonText; }
   }
 }
+
+@layer components {
+  .modal-relatorio {
+    width: min(1200px, 94vw); height: 90vh; height: 90dvh; max-width: none; max-height: none;
+    margin: auto; padding: 0; overflow: hidden;
+    color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: 0 24px 64px rgba(7, 22, 43, .35);
+  }
+  .modal-relatorio[open] { display: flex; flex-direction: column; }
+  .modal-relatorio::backdrop { background: rgba(7, 22, 43, .7); }
+  .modal-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .75rem .5rem 1.25rem; border-bottom: 1px solid var(--border); flex: none; }
+  .modal-cab h2 { font-size: 1.1rem; letter-spacing: -0.01em; }
+  .modal-acoes { display: flex; align-items: center; gap: .5rem; }
+  .modal-acoes a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .5rem; font-weight: 600; }
+  .modal-fechar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: transparent; color: var(--text); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .modal-fechar:hover { background: var(--glow); border-color: var(--teal); }
+  .modal-relatorio iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+  @media (max-width: 47.99rem) {
+    .modal-relatorio { width: 100vw; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+  }
+}
+
+@layer motion {
+  @media (prefers-reduced-motion: no-preference) {
+    .modal-relatorio[open] { animation: modal-in .2s ease-out; }
+    @starting-style { .modal-relatorio[open] { opacity: 0; } }
+  }
+  @keyframes modal-in { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+}
