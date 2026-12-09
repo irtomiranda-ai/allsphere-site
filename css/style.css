@@ -35,6 +35,7 @@
     --step-body: clamp(1rem, .95rem + .2vw, 1.125rem);
     --space-section: clamp(4rem, 8vw, 8rem);
     --radius: 1.25rem;
+    --dur-fast: .2s;
     --wrap: min(72rem, 100% - 2rem);
   }
   @media (prefers-color-scheme: dark) {
@@ -92,6 +93,10 @@
     content: ""; position: absolute; inset: -20% -10% auto auto; width: 70vmax; height: 70vmax; max-width: 60rem; max-height: 60rem;
     background: radial-gradient(closest-side, var(--glow), transparent); pointer-events: none; z-index: -1;
   }
+  .hero::after {
+    content: ""; position: absolute; inset: auto auto 12% -12%; width: 40vmax; height: 40vmax; max-width: 36rem; max-height: 36rem;
+    background: radial-gradient(closest-side, rgba(19, 168, 158, .07), transparent); pointer-events: none; z-index: -1;
+  }
   .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 56rem) { .hero-grid { grid-template-columns: 1.3fr 1fr; } }
 
@@ -118,7 +123,7 @@
   .why-grid { display: grid; gap: 1.25rem; }
   @media (min-width: 40rem) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 64rem) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
-
+  @media (min-width: 64rem) { .why-grid.cert-grid { grid-template-columns: repeat(3, 1fr); } }
   .footer-row { display: grid; gap: 2rem; }
   @media (min-width: 48rem) { .footer-row { grid-template-columns: auto 1fr auto; align-items: start; } }
 }
@@ -163,8 +168,6 @@
   .btn-sm { min-height: 44px; padding: .5rem 1.1rem; font-size: .95rem; }
   .btn-outline { background: transparent; color: var(--accent-text); border: 2px solid var(--teal); box-shadow: none; }
   .btn-outline:hover, .btn-outline:focus-visible { background: var(--glow); box-shadow: none; }
-  .btn-outline { background: transparent; color: var(--accent-text); border: 2px solid var(--teal); box-shadow: none; }
-  .btn-outline:hover, .btn-outline:focus-visible { background: var(--glow); box-shadow: none; }
 
   .eyebrow { font-family: var(--mono); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); font-weight: 600; }
   .hero h1 em { font-style: normal; color: var(--accent-text); }
@@ -175,8 +178,9 @@
 
   .globe { width: min(22rem, 70%); margin-inline: auto; filter: drop-shadow(0 20px 40px var(--glow)); }
   .globe .g-ring { stroke: var(--text); }
-  .globe .g-orbit { transform-origin: 130px 52px; animation: orbit 24s linear infinite; }
-
+  .globe .g-orbit { transform-origin: 130px 52px; }
+  .globe .g-halo { stroke: var(--teal); opacity: .7; transform-origin: 130px 52px; }
+  .globe .g-pulse { stroke: var(--teal); opacity: .25; transform-box: fill-box; transform-origin: center; }
   .clouds { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 
   .card {
@@ -188,11 +192,19 @@
   @supports (backdrop-filter: blur(1px)) {
     .card { background: var(--surface-glass); backdrop-filter: blur(12px); }
   }
-  .card:hover { transform: translateY(-2px); border-color: var(--teal); }
-  .card:has(a:focus-visible) { border-color: var(--accent-text); }
-  .bento:has(.card:hover) .card:not(:hover) { opacity: .85; }
+  .card { position: relative; overflow: hidden; }
+  .card > * { position: relative; z-index: 1; }
+  .card::before {
+    content: ""; position: absolute; left: 0; top: 0; width: 16rem; height: 16rem; z-index: 0; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(19, 168, 158, .28), transparent);
+    transform: translate(calc(var(--mx, -999px) - 8rem), calc(var(--my, -999px) - 8rem)); opacity: 0; transition: opacity .2s;
+  }
+  .card:hover::before { opacity: 1; }
+  .card:hover { transform: perspective(900px) translateY(-2px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); border-color: var(--teal); }
+  .card:hover .icon { transform: scale(1.08) rotate(-3deg); }  .card:has(a:focus-visible) { border-color: var(--accent-text); }
+  .bento:has(.card:hover) .card:not(:hover) .icon { opacity: .55; }
   .card p { color: var(--text-muted); font-size: .98rem; }
-  .card .icon { width: 2.5rem; height: 2.5rem; color: var(--accent-text); flex: none; }
+  .card .icon { width: 2.5rem; height: 2.5rem; color: var(--accent-text); flex: none; transition: transform var(--dur-fast) ease-out, opacity var(--dur-fast) ease-out; }
   .card-inner { display: grid; gap: .75rem; }
   @container card (min-width: 22rem) {
     .card-inner { grid-template-columns: auto 1fr; column-gap: 1rem; }
@@ -224,6 +236,17 @@
 
   .why { padding: 1.5rem; border-top: 3px solid var(--teal); background: var(--surface); border-radius: 0 0 var(--radius) var(--radius); border-inline: 1px solid var(--border); border-bottom: 1px solid var(--border); }
   .why p { color: var(--text-muted); margin-top: .5rem; font-size: .98rem; }
+  .why { transition: transform .2s ease-out, border-color .2s ease-out, box-shadow .2s ease-out; }
+  .why:hover, .why:focus-within { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 14px 30px -18px var(--teal); }
+  .why h3 { color: var(--text); }
+  .why.spec { margin-bottom: 1.25rem; padding: 1.5rem 1.75rem; background: linear-gradient(135deg, var(--glow), var(--surface) 70%); }
+  .why.spec p { color: var(--text); font-size: var(--step-body); max-width: 60ch; }
+  .cert-card { display: grid; justify-items: start; align-content: start; gap: .25rem; }
+  .cert-badge {
+    width: auto; height: 7.5rem; max-width: 100%; object-fit: contain; margin-bottom: .75rem; padding: .5rem;
+    background: #fff; border: 1px solid var(--border); border-radius: 1rem;
+  }
+  .cert-card p { margin-top: 0; font-weight: 600; color: var(--text-muted); }
   .note { margin-top: 2rem; padding: 1.25rem 1.5rem; border-left: 4px solid var(--teal); background: var(--glow); border-radius: 0 1rem 1rem 0; }
 
   .faq { display: grid; gap: .75rem; max-width: 48rem; }
@@ -251,8 +274,21 @@
   .social-link { display: inline-flex; align-items: center; justify-content: center; min-height: unset; opacity: 1; transition: opacity .15s, transform .15s; }
   .social-link:hover { opacity: .8; transform: scale(1.1); }
   .social-link--disabled { opacity: .3; cursor: not-allowed; pointer-events: none; }
-}
 
+  /* BotÃ£o "Pausar animaÃ§Ãµes" no cabeÃ§alho (criado por JS; WCAG 2.2.2).
+     Desktop: com texto, no .nav antes de "Contato". Mobile: compacto (44 px, sÃ³ Ã­cone + sr-only), ao lado de "Menu". */
+  .motion-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .4rem .9rem;
+    font-size: .85rem; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer;
+    background: var(--surface); color: var(--text); border: 1px solid var(--text-muted); border-radius: 999px;
+  }
+  .motion-toggle:hover { border-color: var(--accent-text); color: var(--accent-text); }
+  .motion-toggle::before { content: ""; width: .6rem; height: .75rem; flex: none; border-inline: 3px solid currentColor; }
+  .motion-toggle[aria-pressed="true"]::before { width: 0; height: 0; border-inline: 0; border-block: .4rem solid transparent; border-left: .65rem solid currentColor; }
+  .nav .motion-toggle { margin-inline: .25rem; }
+  .motion-toggle--compact { flex: none; width: 44px; height: 44px; padding: 0; margin-left: auto; }
+  @media (min-width: 56rem) { .motion-toggle--compact { display: none; } }
+}
 @layer utilities {
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
@@ -261,12 +297,27 @@
   @keyframes orbit { to { transform: rotate(360deg); } }
   @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
   @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
+  @keyframes halo-spin { to { transform: rotate(-360deg); } }
+  @keyframes pulse { from { transform: scale(1); opacity: .45; } to { transform: scale(1.25); opacity: 0; } }
+  @keyframes glow-drift { from { transform: translate3d(0, 0, 0); opacity: .8; } to { transform: translate3d(-4%, 3%, 0); opacity: 1; } }
   .progress { display: none; }
+
+  /* Pausa fora da viewport (classe aplicada pelo JS) */
+  .is-offscreen, .is-offscreen *, .is-offscreen::before, .is-offscreen::after { animation-play-state: paused !important; }
+
+  /* Pausa pelo usuÃ¡rio (classe .motion-paused no <html>, aplicada pelo botÃ£o). */
+  .motion-paused .hero::before, .motion-paused .hero::after,
+  .motion-paused .globe .g-orbit, .motion-paused .globe .g-halo, .motion-paused .globe .g-pulse { animation-play-state: paused !important; }
+  .motion-paused .card::before { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
-    @supports (animation-timeline: view()) {
+
+    .hero::before { animation: glow-drift 28s ease-in-out infinite alternate; }
+    .hero::after { animation: glow-drift 28s ease-in-out -14s infinite alternate-reverse; }
+    .globe .g-orbit { animation: orbit 24s linear infinite; }
+    .globe .g-halo { animation: halo-spin 80s linear infinite; }
+    .globe .g-pulse { animation: pulse 6s ease-out infinite; transform-origin: center; }    @supports (animation-timeline: view()) {
       .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
       .progress { display: block; position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--teal); transform-origin: 0 50%; z-index: 60; animation: progress linear both; animation-timeline: scroll(root); }
     }
@@ -279,7 +330,15 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     .reveal { opacity: 1 !important; transform: none !important; }
+    .card:hover, .why:hover, .why:focus-within { transform: none; }
+    .card::before { display: none; }
+    .motion-toggle { display: none; }
   }
+
+  /* Pausa pelo usuÃ¡rio, entrada e scroll: sem movimento, no estado final (nada fica invisÃ­vel).
+     Vem depois dos blocos de movimento e usa !important. Cobre tambÃ©m o fallback .js/.is-visible. */
+  .motion-paused .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+  .motion-paused .progress { display: none !important; }
 
   @media (forced-colors: active) {
     .card, .step, .panel, .why, .chip, .faq details { border: 1px solid CanvasText; }
