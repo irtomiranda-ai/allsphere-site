@@ -30,7 +30,7 @@
         if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
       });
     }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.reveal, [data-draw]').forEach(function (el) { io.observe(el); });
   }
 
   // Estado de pausa do usuário (botão "Pausar animações", WCAG 2.2.2). Lembrado em sessionStorage.
@@ -38,6 +38,35 @@
   var paused = false;
   var storeGet = function () { try { return sessionStorage.getItem(STORE) === '1'; } catch (e) { return false; } };
   var storeSet = function (v) { try { if (v) sessionStorage.setItem(STORE, '1'); else sessionStorage.removeItem(STORE); } catch (e) { /* armazenamento bloqueado: segue sem lembrar */ } };
+
+  var running = []; // contagens em andamento: { el, end, raf }
+  var finishCounts = function () {
+    running.forEach(function (c) { cancelAnimationFrame(c.raf); c.el.textContent = String(c.end); });
+    running = [];
+  };
+
+  // Contagem animada (3, 10 e 15). O valor final já está no HTML: sem JS, sem IntersectionObserver ou com movimento reduzido, nada muda.
+  if (hasIO && !reduce()) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        co.unobserve(en.target);
+        var el = en.target, end = parseInt(el.getAttribute('data-count'), 10), t0 = null;
+        if (isNaN(end) || paused) return;
+        var job = { el: el, end: end, raf: 0 };
+        running.push(job);
+        (function step(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / 1200, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(end * e));
+          if (p < 1) { job.raf = requestAnimationFrame(step); return; }
+          el.textContent = String(end);
+          running = running.filter(function (j) { return j !== job; });
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
+  }
 
   // Tilt e spotlight nos cards do bento (ponteiro fino, sem movimento reduzido).
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -98,6 +127,7 @@
         }
       });
       if (v) {
+        finishCounts();
         document.querySelectorAll('.bento .card').forEach(function (card) {
           ['--mx', '--my', '--rx', '--ry'].forEach(function (p) { card.style.removeProperty(p); });
         });
@@ -108,6 +138,7 @@
     // Se o usuário ligar "reduzir movimento" no sistema depois, o botão some e a pausa deixa de ser necessária.
     var onMq = function () {
       if (!reduce()) return;
+      finishCounts();
       paused = true;
       root.classList.remove('motion-paused');
       btns.forEach(function (b) {
